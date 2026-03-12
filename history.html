@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitAI — History</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-page">
+
+  <aside class="sidebar">
+    <div class="logo">FIT<span>AI</span></div>
+    <nav>
+      <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+      <a href="history.html"   class="nav-item active">📅 History</a>
+      <a href="ai-coach.html"  class="nav-item">🤖 AI Coach</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-badge">
+        <div class="user-avatar">A</div>
+        <span>Athlete</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1>📅 Workout History</h1>
+        <p>All your past sessions in one place</p>
+      </div>
+      <div class="header-actions">
+        <input type="text" id="searchInput" placeholder="Search exercises..." oninput="filterHistory()" class="search-input"/>
+      </div>
+    </header>
+
+    <div class="card">
+      <div id="historyList" class="history-table-wrapper">
+        <p class="empty-state">No workouts yet — go log some! 💪</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/history.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitAI — Your AI Fitness Coach</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="auth-page">
+
+  <div class="auth-split">
+    <!-- Left Panel -->
+    <div class="auth-hero">
+      <div class="hero-content">
+        <div class="logo">FIT<span>AI</span></div>
+        <h1>Train Smarter.<br/>Not Harder.</h1>
+        <p>Your personal AI coach that adapts to your goals, tracks your gains, and pushes you further — every session.</p>
+        <ul class="feature-list">
+          <li>⚡ AI-powered workout plans</li>
+          <li>📊 Progress tracking dashboard</li>
+          <li>💬 Real-time fitness chat coach</li>
+          <li>🎯 Goal-based recommendations</li>
+        </ul>
+      </div>
+      <div class="hero-bg-circles">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Auth Forms -->
+    <div class="auth-form-panel">
+      <div class="tab-switcher">
+        <button class="tab-btn active" onclick="showTab('login')">Login</button>
+        <button class="tab-btn" onclick="showTab('register')">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginTab" class="auth-form active">
+        <h2>Welcome Back</h2>
+        <p class="form-sub">Log in to continue your fitness journey</p>
+        <div id="loginMsg" class="msg-box"></div>
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="loginUser" placeholder="Enter your username"/>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="Enter your password"/>
+        </div>
+        <button class="btn-primary" onclick="handleLogin()">Login →</button>
+      </div>
+
+      <!-- Register Form -->
+      <div id="registerTab" class="auth-form">
+        <h2>Create Account</h2>
+        <p class="form-sub">Join thousands of users training with AI</p>
+        <div id="registerMsg" class="msg-box"></div>
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="regUser" placeholder="Choose a username"/>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="regPass" placeholder="Create a password"/>
+        </div>
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <input type="password" id="regPass2" placeholder="Repeat your password"/>
+        </div>
+        <button class="btn-primary" onclick="handleRegister()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

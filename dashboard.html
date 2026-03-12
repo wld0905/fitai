@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitAI — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-page">
+
+  <aside class="sidebar">
+    <div class="logo">FIT<span>AI</span></div>
+    <nav>
+      <a href="dashboard.html" class="nav-item active">📊 Dashboard</a>
+      <a href="history.html"   class="nav-item">📅 History</a>
+      <a href="ai-coach.html"  class="nav-item">🤖 AI Coach</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-badge">
+        <div class="user-avatar">A</div>
+        <span id="sidebarUsername">Athlete</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1>Good Day, Athlete 👋</h1>
+        <p>Here's your fitness overview</p>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-info">
+          <span class="stat-value" id="totalWorkouts">0</span>
+          <span class="stat-label">Total Workouts</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-info">
+          <span class="stat-value" id="totalMinutes">0</span>
+          <span class="stat-label">Minutes Trained</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-info">
+          <span class="stat-value" id="thisWeek">0</span>
+          <span class="stat-label">This Week</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-info">
+          <span class="stat-value" id="streak">0</span>
+          <span class="stat-label">Day Streak</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Log + Recent -->
+    <div class="dashboard-grid">
+      <div class="card">
+        <h2>Log Workout</h2>
+        <div id="logMsg" class="msg-box"></div>
+        <div class="input-group">
+          <label>Exercise</label>
+          <select id="exercise">
+            <option value="">Select exercise...</option>
+            <option>Push-ups</option>
+            <option>Pull-ups</option>
+            <option>Squats</option>
+            <option>Deadlifts</option>
+            <option>Bench Press</option>
+            <option>Overhead Press</option>
+            <option>Running</option>
+            <option>Cycling</option>
+            <option>Plank</option>
+            <option>Burpees</option>
+            <option>Jump Rope</option>
+            <option>Lunges</option>
+            <option>Dips</option>
+            <option>Rows</option>
+          </select>
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>Duration (min)</label>
+            <input type="number" id="duration" placeholder="30" min="1" max="300"/>
+          </div>
+          <div class="input-group">
+            <label>Sets</label>
+            <input type="number" id="sets" placeholder="3" min="1" max="20"/>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Notes (optional)</label>
+          <input type="text" id="notes" placeholder="How did it feel?"/>
+        </div>
+        <button class="btn-primary" onclick="logWorkout()">Save Workout ✓</button>
+      </div>
+
+      <div class="card">
+        <h2>Recent Workouts</h2>
+        <div id="recentList" class="workout-list">
+          <p class="empty-state">No workouts yet. Log your first one! 💪</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Banner -->
+    <div class="ai-banner">
+      <div class="ai-banner-icon">🤖</div>
+      <div class="ai-banner-text">
+        <strong>AI Coach Tip:</strong>
+        <span id="dailyTip">Loading tip...</span>
+      </div>
+      <a href="ai-coach.html" class="btn-secondary">Ask AI Coach →</a>
+    </div>
+  </main>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitAI — AI Coach</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-page">
+
+  <aside class="sidebar">
+    <div class="logo">FIT<span>AI</span></div>
+    <nav>
+      <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+      <a href="history.html"   class="nav-item">📅 History</a>
+      <a href="ai-coach.html"  class="nav-item active">🤖 AI Coach</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-badge">
+        <div class="user-avatar">A</div>
+        <span>Athlete</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1>🤖 AI Fitness Coach</h1>
+        <p>Ask anything about workouts, nutrition, and recovery</p>
+      </div>
+    </header>
+
+    <div class="chat-container">
+      <div class="prompt-chips" id="promptChips">
+        <span class="chips-label">Try asking:</span>
+        <button class="chip" onclick="usePrompt(this)">Create a muscle gain workout plan</button>
+        <button class="chip" onclick="usePrompt(this)">How long should I rest between sets?</button>
+        <button class="chip" onclick="usePrompt(this)">Best exercises for fat loss</button>
+        <button class="chip" onclick="usePrompt(this)">Beginner full-body routine</button>
+        <button class="chip" onclick="usePrompt(this)">What should I eat before a workout?</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="message ai-message">
+          <div class="message-avatar">🤖</div>
+          <div class="message-bubble">
+            Hey! I'm your AI Fitness Coach. Ask me anything about workouts, nutrition, or recovery and I'll give you personalized advice. What are you working on today?
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-input-row">
+          <button class="mic-btn" id="micBtn" onclick="toggleVoice()" title="Voice input">🎤</button>
+          <textarea
+            id="chatInput"
+            placeholder="Ask your AI coach anything..."
+            rows="1"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" onclick="sendMessage()">Send ↗</button>
+        </div>
+        <p class="chat-disclaimer">AI responses are for informational purposes only.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/ai-coach.js"></script>
+</body>
+</html>
